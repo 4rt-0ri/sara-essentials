@@ -1,0 +1,147 @@
+body { justify-content: center; align-items: center; }
+
+.glass {
+  position: relative;
+  overflow: hidden;
+  width: min(92vw, 460px);
+  box-sizing: border-box;
+  padding: 40px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 50px rgba(74, 37, 17, 0.25);
+  animation: rise 0.9s ease;
+}
+.glass img { margin: 0 auto; }
+
+.glass::after {   /* the moving shine */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.glass input, .glass button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.glass input { border: 1px solid #B8862F; background: rgba(255,255,255,0.6); }
+.glass button { background: #4A2511; color: #F8F0DF; transition: transform 0.2s; }
+.glass button:hover { transform: translateY(-3px); }
+
+.bubbles i {
+  position: fixed;
+  z-index: -1;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #F8F0DF, #B8862F);
+  opacity: 0.6;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+.bubbles i:nth-child(1) { top: 10%; left: 15%; }
+.bubbles i:nth-child(2) { bottom: 8%; left: 25%; width: 80px; height: 80px; animation-delay: -2s; }
+.bubbles i:nth-child(3) { top: 18%; right: 18%; width: 90px; height: 90px; animation-delay: -4s; }
+.bubbles i:nth-child(4) { bottom: 12%; right: 12%; width: 180px; height: 180px; animation-delay: -6s; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(40px) scale(0.95); } }
+@keyframes shine { 60%, 100% { left: 130%; } }
+@keyframes drift { to { transform: translate(30px, -40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+/* Wider card with two sides */
+.glass.wide {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  width: min(94vw, 900px);
+  min-height: 500px;
+  padding: 48px;
+}
+
+/* Glass circle holding the logo */
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 30px rgba(184, 134, 47, 0.35);
+}
+.glass .art img {
+  width: 95%;
+  margin: 0;
+  clip-path: circle(42% at 53.6% 50%);  /* cuts off the black */
+  opacity: 0.75;
+  mix-blend-mode: multiply;            /* lets the background through */
+}
+
+body::before { display: none; }  /* no second logo behind */
+
+/* Extra texture: grain and a fine weave */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(45deg, rgba(184,134,47,0.08) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(74,37,17,0.05) 0 1px, transparent 1px 6px);
+}
+
+@media (max-width: 700px) {   /* phones: logo on top */
+  .glass.wide { grid-template-columns: 1fr; padding: 28px; }
+  .art { order: -1; width: 180px; margin: auto; }
+}
+.deco { position: fixed; z-index: -1; opacity: 0.6; }
+
+.strands {
+  top: 0;
+  width: 110px;
+  transform-origin: top;
+  animation: sway 6s ease-in-out infinite alternate;
+}
+.strands.left  { left: 24px; }
+.strands.right { right: 24px; animation-delay: -3s; }
+
+.bracelet {
+  bottom: 24px;
+  left: 40px;
+  width: 110px;
+  animation: spin 20s linear infinite;
+}
+
+.twinkle {
+  color: #B8862F;
+  font-size: 26px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+.twinkle.one   { top: 48%; left: 6%; }
+.twinkle.two   { top: 62%; left: 11%; animation-delay: -1s; }
+.twinkle.three { top: 45%; right: 6%; animation-delay: -2s; }
+.twinkle.four  { bottom: 6%; right: 4%; }
+
+@keyframes sway    { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes twinkle { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 0.8; transform: scale(1.1); } }
+
+@media (max-width: 1150px) {   /* no room beside the form */
+  .deco { display: none; }
+}

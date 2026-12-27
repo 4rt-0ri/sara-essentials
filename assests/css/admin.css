@@ -1,0 +1,97 @@
+body {
+  margin: 0;
+  padding: 70px 16px 90px;
+  background: #F8F0DF;
+  color: #4A2511;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+a { color: #4A2511; }
+.menu-btn {
+  position: fixed; top: 12px; left: 12px; z-index: 11;
+  font-size: 24px; padding: 6px 12px; border: none; border-radius: 8px;
+  background: #4A2511; color: #F8F0DF; cursor: pointer;
+}
+nav {
+  position: fixed; top: 0; left: 0; z-index: 10;
+  width: 190px; height: 100%; box-sizing: border-box;
+  padding: 70px 16px; text-align: left; background: #4A2511;
+  transform: translateX(-100%); transition: transform 0.3s;
+}
+nav.open { transform: translateX(0); }
+@media (hover: hover) {
+  .menu-btn:hover + nav, nav:hover { transform: translateX(0); }
+}
+nav a { display: block; margin-bottom: 20px; color: #F8F0DF; text-decoration: none; }
+nav a.active { font-weight: bold; text-decoration: underline; }
+.icon { width: 24px; height: 24px; fill: currentColor; color: #B8862F; vertical-align: middle; margin-right: 10px; }
+
+.card {
+  background: white;
+  border: 1px solid #B8862F;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 auto 12px;
+  max-width: 420px;
+}
+
+input:not([type="checkbox"]), select, .card button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 4px 0;
+  font-size: 16px;
+  border: 1px solid #B8862F;
+  border-radius: 8px;
+}
+.card button { background: #4A2511; color: #F8F0DF; }
+
+.photo-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border: 1px solid #B8862F;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+}
+.photo-field input[type="file"] {
+  flex: 1;
+  width: auto;
+  border: none;
+  padding: 4px 0;
+}
+.photo-field img { width: 100%; max-height: 160px; object-fit: contain; }
+.photo-field [hidden] { display: none; }
+* { box-sizing: border-box; }
+h1 { font-size: 28px; margin: 0 0 16px; }
+section { max-width: 420px; margin: 0 auto; }
+#status { min-height: 20px; margin: 0 0 8px; }
+
+/* Home: three boxes side by side */
+#counts { display: flex; gap: 8px; }
+#counts .card { flex: 1; margin: 0; font-size: 15px; }
+
+/* Products list */
+#search { margin-bottom: 12px; }
+details.card { text-align: left; }
+summary { cursor: pointer; font-weight: bold; padding: 4px; }
+details .sold, details .hide { width: auto; }
+.card button.delete {
+  background: white;
+  color: #9A4A1F;
+  border-color: #9A4A1F;
+}
+
+/* Settings: links that look like buttons */
+#settings a {
+  display: block;
+  padding: 14px;
+  background: white;
+  border: 1px solid #B8862F;
+  border-radius: 10px;
+  text-decoration: none;
+}
