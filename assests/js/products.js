@@ -19,7 +19,7 @@ function show(category) {
    const type = new URLSearchParams(location.search).get("type");
     if (TYPES[category] && !type) {
     box.innerHTML = [...TYPES[category], "all"].map(t =>
-      `<a class="card choice" href="shop.html?category=${category}&type=${t}">${t === "all" ? "View all" : t}</a>`
+           `<a class="card choice" href="shop.html?category=${category}&type=${t}">${t === "all" ? "View all" : t}</a>`
     ).join("");
     return;
   }
