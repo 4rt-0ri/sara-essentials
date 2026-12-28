@@ -4,48 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sara Essentials</title>
- <button class="menu-btn" aria-label="Open menu">☰</button>
-<nav>
-  <a href="index.html">
-    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>
-    Home
-  </a>
-  <a href="shop.html">
-  <svg class="icon" viewBox="0 0 24 24">
-    <path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>
-  </svg>
-  All Products
-</a>
-  <a href="shop.html?category=earrings">
-    <svg class="icon" viewBox="0 0 24 24">
-      <circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="5" r="2.5"/>
-      <path d="M7 9c2 3 4 5.5 4 8a4 4 0 0 1-8 0c0-2.500 2-5 4-8z"/>
-      <path d="M17 9c2 3 4 5.500 4 8a4 4 0 0 1-8 0c0-2.500 2-5 4-8z"/>
-    </svg>
-    Earrings
-  </a>
-  <a href="shop.html?category=rings">
-    <svg class="icon" viewBox="0 0 24 24">
-      <path d="M9 2h6l2 3-5 4-5-4z"/>
-      <circle cx="12" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </svg>
-    Rings
-  </a>
-  <a href="shop.html?category=bracelets">
-    <svg class="icon" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4.5"
-              stroke-linecap="round" stroke-dasharray="0 5.03"/>
-    </svg>
-    Bracelets
-  </a>
-</a>
-</nav>
-<link rel="stylesheet" href="assests/css/bg.css">
+  <link rel="stylesheet" href="assests/css/background.css">
   <link rel="stylesheet" href="assests/css/style.css">
 </head>
-
 <body>
-    <header>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<nav>
+  <a href="index.html">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>Home
+  </a>
+  <a href="shop.html">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>All Products
+  </a>
+  <a href="shop.html?category=earrings">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="5" r="2.5"/><path d="M7 9c2 3 4 5.5 4 8a4 4 0 0 1-8 0c0-2.5 2-5 4-8zM17 9c2 3 4 5.5 4 8a4 4 0 0 1-8 0c0-2.5 2-5 4-8z"/></svg>Earrings
+  </a>
+  <a href="shop.html?category=rings">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M9 2h6l2 3-5 4-5-4z"/><circle cx="12" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rings
+  </a>
+  <a href="shop.html?category=necklaces">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M4 3c0 8 3 12 8 12s8-4 8-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="3"/></svg>Necklaces
+  </a>
+  <a href="shop.html?category=bracelets">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 5.03"/></svg>Bracelets
+  </a>
+</nav>
+
+<header>
   <div class="brand">
     <img src="Images/logo.png" alt="Sara Essentials logo" width="70">
     <strong>Sara Essentials</strong>
@@ -55,16 +40,22 @@
 <main class="hero">
   <section>
     <h1>Timeless jewellery to flex every day</h1>
-    <p>Browse earrings, rings and bracelets, then order on WhatsApp.</p>
+    <p>Browse earrings, rings, necklaces and bracelets, then order on WhatsApp.</p>
     <a class="order" href="shop.html">Shop Now →</a>
   </section>
+  <section class="menu">
+    <a class="card" href="shop.html?category=earrings">Earrings</a>
+    <a class="card" href="shop.html?category=rings">Rings</a>
+    <a class="card" href="shop.html?category=necklaces">Necklaces</a>
+    <a class="card" href="shop.html?category=bracelets">Bracelets</a>
+  </section>
 </main>
+
 <footer>
-  <h3>Contact us</h3>
   <a class="order" href="https://wa.me/2547XXXXXXXX" target="_blank">Chat on WhatsApp</a>
   <p>Payment details are shared in the chat once your order is confirmed.</p>
 </footer>
-<script src="assests/js/bg.js"></script>
+<script src="assests/js/background.js"></script>
 <script src="assests/js/menu.js"></script>
 <script src="assests/js/site.js"></script>
 </body>

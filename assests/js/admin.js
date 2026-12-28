@@ -81,6 +81,7 @@ async function load() {
       <summary></summary>
       <p>Name <input class="name"></p>
       <p>Category <span class="cat"></span></p>
+            <p>Type <select class="type"></select></p>
       <p>Price <input class="price" type="number" min="0"></p>
       <p>Sale <input class="sale" type="number" min="0"></p>
       <p><label><input class="sold" type="checkbox"> Sold out</label>
@@ -93,6 +94,8 @@ async function load() {
     const category = document.querySelector("#add select").cloneNode(true);
     category.value = item.category;
     get("cat").append(category);
+        fillTypes(get("type"), item.category, item.subcategory);
+    category.onchange = () => fillTypes(get("type"), category.value);
 
     card.querySelector("summary").textContent =
       `${item.name}${item.available ? "" : " (sold out)"}${item.hidden ? " (hidden)" : ""}`;
@@ -110,6 +113,7 @@ async function load() {
       const changes = {
         name: get("name").value.trim(),
         category: category.value,
+                subcategory: get("type").value || null,
         price: Number(get("price").value),
         sale_price: get("sale").value === "" ? null : Number(get("sale").value),
         available: !get("sold").checked,

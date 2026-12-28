@@ -17,9 +17,9 @@ function show(category) {
     return;
   }
    const type = new URLSearchParams(location.search).get("type");
-  if (TYPES[category] && !type) {
+    if (TYPES[category] && !type) {
     box.innerHTML = [...TYPES[category], "all"].map(t =>
-      `<a class="card choice" href="shop.html?category=${item.category}&type=${item.subcategory || "all"}" : t}</a>`
+      `<a class="card choice" href="shop.html?category=${category}&type=${t}">${t === "all" ? "View all" : t}</a>`
     ).join("");
     return;
   }
@@ -71,6 +71,7 @@ async function load() {
   const rows = await response.json();
   products = rows.map(row => ({ ...row, salePrice: row.sale_price }));
   show(chosen || "all");
+    extras(chosen || "all");
 }
 
 load();

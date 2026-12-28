@@ -225,3 +225,11 @@ a.back-admin {
 
 .banner { background: #9A4A1F; color: #F8F0DF; padding: 18px 70px; }
 .banner[hidden] { display: none; }
+.divider { color: #B8862F; margin-bottom: 16px; }
+.divider::before, .divider::after { content: " ——— "; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0 16px; }
+.steps p { margin: 0; padding: 12px 16px; border: 1px solid #B8862F;
+  border-radius: 20px; background: rgba(255, 255, 255, 0.5); }
+h2 { margin-top: 40px; }
+footer { margin-top: auto; }
+#products { margin-bottom: 16px; }
