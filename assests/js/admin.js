@@ -69,10 +69,10 @@ async function load() {
   const items = await response.json();
   list.innerHTML = "";
 
-  document.getElementById("counts").innerHTML = `
-    <p class="card">Items: ${items.length}</p>
-    <p class="card">Sold out: ${items.filter(i => !i.available).length}</p>
-    <p class="card">On sale: ${items.filter(i => i.sale_price).length}</p>`;
+   document.getElementById("counts").innerHTML = `
+    <p class="card"><strong>${items.length}</strong>Items</p>
+    <p class="card"><strong>${items.filter(i => !i.available).length}</strong>Sold out</p>
+    <p class="card"><strong>${items.filter(i => i.sale_price).length}</strong>On sale</p>`;
   
      for (const item of items) {
     const card = document.createElement("details");
@@ -126,6 +126,14 @@ async function load() {
     get("delete").onclick = () => {
       if (confirm(`Delete ${item.name}?`)) send("DELETE", `?id=eq.${item.id}`);
     };
+
+        if (item.image) {
+      const thumb = document.createElement("img");
+      thumb.src = item.image;
+      thumb.alt = "";
+      thumb.className = "thumb";
+      card.querySelector("summary").prepend(thumb);
+    }
     list.append(card);
   }
   filterList();
@@ -205,3 +213,9 @@ settingsForm.onsubmit = async event => {
   const rows = response.ok ? await response.json() : [];
   status.textContent = rows.length ? "Settings saved" : "Not saved. Sign in again.";
 };
+
+const hour = new Date().getHours();
+document.getElementById("greeting").textContent =
+  `Good ${hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}, Sara`;
+document.querySelectorAll("[data-go]").forEach(b =>
+  b.onclick = () => openTab(b.dataset.go));
