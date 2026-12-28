@@ -1,0 +1,25 @@
+body { background-color: #F8F0DF; }
+img[src*="logo"] { clip-path: none !important; }
+body::before {
+  content: ""; display: block; position: fixed; z-index: -1;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(80vw, 520px); aspect-ratio: 1;
+  background: url("../../Images/logo.png") center / contain no-repeat;
+  opacity: 0.15;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, rgba(184,134,47,0.09) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(74,37,17,0.06) 0 1px, transparent 1px 6px);
+}
+.bubbles i {
+  position: fixed; z-index: -1; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #F8F0DF, #B8862F);
+  opacity: 0.35; animation: drift 7s ease-in-out infinite alternate;
+}
+.bubbles i:nth-child(1) { top: 15%; left: 6%; }
+.bubbles i:nth-child(2) { bottom: 8%; left: 14%; width: 70px; height: 70px; }
+.bubbles i:nth-child(3) { top: 20%; right: 8%; width: 80px; height: 80px; }
+.bubbles i:nth-child(4) { bottom: 10%; right: 6%; width: 150px; height: 150px; }
+@keyframes drift { to { transform: translate(20px, -30px); } }

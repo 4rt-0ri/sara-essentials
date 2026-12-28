@@ -4,22 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin | Sara Essentials</title>
+  <link rel="stylesheet" href="assests/css/bg.css">
   <link rel="stylesheet" href="assests/css/admin.css">
 </head>
 <body>
-    <header class="bar">Sara Essentials · Admin</header>
+   <div id="loader"><img src="Images/logo.png" alt="" width="140">
+  <h2>Welcome to your admin dashboard</h2></div>
     <p id="status"></p>
 
 <section id="home">
+     <header class="bar">Sara Essentials · Admin</header>
   <div class="welcome">
     <img src="Images/logo.png" alt="">
     <div><h1 id="greeting">Hello, Sara</h1><p>Here is your shop today.</p></div>
   </div>
   <div id="counts"></div>
   <div class="actions">
-    <button data-go="new">➕ Add an item</button>
-    <button data-go="products">📦 Edit products</button>
-    <button data-go="settings">📣 Sale banner</button>
+    <button data-go="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add an item</button>
+<button data-go="products"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Edit products</button>
+<button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l8 5V5l-8 5zM20 9v6"/></svg>Sale banner</button>
   </div>
 </section>
 
@@ -82,7 +85,7 @@
     <svg class="icon" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Logout
   </a>
 </nav>
-
+<script src="assests/js/bg.js"></script>
 <script src="assests/js/admin.js"></script>
 <script src="assests/js/menu.js"></script>
 </body>

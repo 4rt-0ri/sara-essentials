@@ -153,7 +153,8 @@ document.getElementById("add").onsubmit = async event => {
   if (await send("POST", "", data)) form.reset();
 };
 
-load();
+load().finally(() => setTimeout(() =>
+  document.getElementById("loader").classList.add("done"), 1200));
 document.getElementById("logout").addEventListener("click", () => {
   sessionStorage.removeItem("token");
 });
