@@ -16,8 +16,16 @@ function show(category) {
       <a class="card choice" href="shop.html?category=charm">Charm Bracelets</a>`;
     return;
   }
-  const list = products.filter(p => category === "all" || p.category === category);
-
+   const type = new URLSearchParams(location.search).get("type");
+  if (TYPES[category] && !type) {
+    box.innerHTML = [...TYPES[category], "all"].map(t =>
+      `<a class="card choice" href="shop.html?category=${item.category}&type=${item.subcategory || "all"}" : t}</a>`
+    ).join("");
+    return;
+  }
+  const list = products.filter(p =>
+    (category === "all" || p.category === category) &&
+    (!type || type === "all" || p.subcategory === type));
       if (list.length === 0) {
     box.innerHTML = "<p>New stock coming soon</p>";
     return;

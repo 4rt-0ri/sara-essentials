@@ -220,3 +220,10 @@ document.getElementById("greeting").textContent =
   `Good ${hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}, Sara`;
 document.querySelectorAll("[data-go]").forEach(b =>
   b.onclick = () => openTab(b.dataset.go));
+
+  // fills the Type box on the Add item form
+const newForm = document.getElementById("add");
+const refreshTypes = () => fillTypes(newForm.subcategory, newForm.category.value);
+newForm.category.addEventListener("change", refreshTypes);
+newForm.addEventListener("reset", () => setTimeout(refreshTypes));
+refreshTypes();

@@ -35,26 +35,29 @@
 <section id="new" hidden>
   <h1>Add item</h1>
   <form id="add" class="card">
-  <input name="name" placeholder="Item name, e.g. Pearl earrings" aria-label="Item name" required>
+    <input name="name" placeholder="Item name, e.g. Pearl earrings" aria-label="Item name" required>
 
-  <select name="category" aria-label="Category" required>
-    <option value="" disabled selected>Category</option>
-    <option value="earrings">Earrings</option>
-    <option value="rings">Rings</option>
-    <option value="elegant">Elegant bracelet</option>
-    <option value="charm">Charm bracelet</option>
-  </select>
+    <select name="category" aria-label="Category" required>
+      <option value="" disabled selected>Category</option>
+      <option value="earrings">Earrings</option>
+      <option value="rings">Rings</option>
+      <option value="necklaces">Necklaces</option>
+      <option value="elegant">Elegant bracelet</option>
+      <option value="charm">Charm bracelet</option>
+    </select>
 
-  <input name="price" type="number" min="0" placeholder="Price in KSh, e.g. 150" aria-label="Price in KSh" required>
+    <select name="subcategory" aria-label="Type" required></select>
 
-  <label class="photo-field">
-    <span id="hint">Add photo</span>
-    <img id="preview" alt="Chosen photo" hidden>
-    <input name="photo" type="file" accept="image/*">
-  </label>
+    <input name="price" type="number" min="0" placeholder="Price in KSh, e.g. 150" aria-label="Price in KSh" required>
 
-  <button>Add item</button>
-</form>
+    <label class="photo-field">
+      <span id="hint">Add photo</span>
+      <img id="preview" alt="Chosen photo" hidden>
+      <input name="photo" type="file" accept="image/*">
+    </label>
+
+    <button>Add item</button>
+  </form>
 </section>
 <section id="settings" hidden>
   <h1>Settings</h1>
@@ -64,7 +67,6 @@
   <button>Save settings</button>
 </form>
   <p><a href="shop.html">Preview customer shop</a></p>
-  <p><a href="login.html" id="logout">Logout</a></p>
 </section>
 
 <button class="menu-btn" aria-label="Open menu">☰</button>
@@ -86,6 +88,7 @@
   </a>
 </nav>
 <script src="assests/js/bg.js"></script>
+<script src="assests/js/categories.js"></script>
 <script src="assests/js/admin.js"></script>
 <script src="assests/js/menu.js"></script>
 </body>
