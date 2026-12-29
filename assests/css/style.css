@@ -233,3 +233,22 @@ a.back-admin {
 h2 { margin-top: 40px; }
 footer { margin-top: auto; }
 #products { margin-bottom: 16px; }
+
+.stairs { display: flex; align-items: flex-end; justify-content: center; gap: 8px;
+  min-height: 190px; max-width: 640px; margin: 12px auto; border-bottom: 3px solid #B8862F; }
+.stairs div { flex: 1; max-width: 150px; height: 46px; box-sizing: border-box;
+  padding: 6px; overflow: hidden; color: transparent; border-radius: 12px 12px 0 0;
+  background: transparent; transition: all 0.5s ease; }
+.stairs b { display: grid; place-items: center; width: 34px; height: 34px;
+  margin: 0 auto 8px; border-radius: 50%; background: #4A2511; color: #F8F0DF; }
+
+.stairs:hover div, .stairs:focus div { color: #F8F0DF; background: linear-gradient(#B8862F, #4A2511); }
+.stairs:hover div:nth-child(1), .stairs:focus div:nth-child(1) { height: 100px; }
+.stairs:hover div:nth-child(2), .stairs:focus div:nth-child(2) { height: 130px; transition-delay: 0.15s; }
+.stairs:hover div:nth-child(3), .stairs:focus div:nth-child(3) { height: 155px; transition-delay: 0.3s; }
+.stairs:hover div:nth-child(4), .stairs:focus div:nth-child(4) { height: 180px; transition-delay: 0.45s; }
+
+/* going down, the tallest drops first */
+.stairs:not(:hover):not(:focus) div:nth-child(3) { transition-delay: 0.15s; }
+.stairs:not(:hover):not(:focus) div:nth-child(2) { transition-delay: 0.3s; }
+.stairs:not(:hover):not(:focus) div:nth-child(1) { transition-delay: 0.45s; }

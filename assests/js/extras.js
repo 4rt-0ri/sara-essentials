@@ -17,10 +17,12 @@ function extras(category) {
   const [title, line] = INFO[category] || INFO.all;
   pageHead.innerHTML = `<h1>${title}</h1><p>${line}</p><div class="divider">✦</div>`;
 
+  // 1. pick the suggestions
   const own = category === "bracelets" ? ["elegant", "charm"] : [category];
   const others = category === "all" ? [] :
     products.filter(p => p.available && !own.includes(p.category)).slice(0, 3);
 
+  // 2. create "also"
   const also = others.length ? `
     <h2>You may also like</h2>
     <div class="row">${others.map(p => `
@@ -32,11 +34,26 @@ function extras(category) {
       </div>`).join("")}
     </div>` : "";
 
+  // 3. then use it
   const html = `
     <h2>How to order</h2>
-    <div class="row steps">
-      <p>1. Choose an item</p><p>2. Send the WhatsApp message</p>
-      <p>3. We confirm</p><p>4. Pay</p>
+      
+       <div class="stairs" tabindex="0">
+      <div><b>1</b>Choose an item</div>
+      <div><b>2</b>Send the WhatsApp message</div>
+      <div><b>3</b>We confirm your order</div>
+      <div><b>4</b>Pay and enjoy</div>
     </div>${also}`;
-  if (pageExtras.innerHTML !== html) pageExtras.innerHTML = html;
+
+  if (pageExtras.lastHtml !== html) {
+    pageExtras.innerHTML = html;
+    pageExtras.lastHtml = html;
+  }
 }
+
+["mouseover", "click"].forEach(type => pageExtras.addEventListener(type, event => {
+  const arrow = event.target.closest("[data-stairs]");
+  if (!arrow) return;
+  pageExtras.querySelector(".stairs")
+    .classList.toggle("raised", arrow.dataset.stairs === "up");
+}));
