@@ -195,28 +195,32 @@ function filterList() {
 document.getElementById("search").oninput = filterList;
 
 const settingsForm = document.getElementById("shop-settings");
+const phoneForm = document.getElementById("phone-form");
 const settingsUrl = `${SUPABASE_URL}/rest/v1/settings?id=eq.1`;
 
 fetch(settingsUrl, { headers }).then(r => r.ok ? r.json() : []).then(rows => {
   if (!rows.length) return;
-  settingsForm.whatsapp.value = rows[0].whatsapp;
+  phoneForm.whatsapp.value = rows[0].whatsapp;
   settingsForm.banner.value = rows[0].banner;
 });
 
-settingsForm.onsubmit = async event => {
-  event.preventDefault();
-  const whatsapp = settingsForm.whatsapp.value.trim();
-  if (whatsapp && !/^254\d{9}$/.test(whatsapp)) {
-    status.textContent = "Use the format 2547XXXXXXXX.";
-    return;
-  }
-  const response = await fetch(settingsUrl, {
-    method: "PATCH",
-    headers,
-    body: JSON.stringify({ whatsapp, banner: settingsForm.banner.value.trim() })
-  });
+async function saveSettings(changes) {
+  const response = await fetch(settingsUrl, { method: "PATCH", headers, body: JSON.stringify(changes) });
   const rows = response.ok ? await response.json() : [];
-  status.textContent = rows.length ? "Settings saved" : "Not saved. Sign in again.";
+  status.textContent = rows.length ? "Saved" : "Not saved. Only Sara can change this.";
+}
+
+settingsForm.onsubmit = event => {
+  event.preventDefault();
+  saveSettings({ banner: settingsForm.banner.value.trim() });
+};
+
+phoneForm.onsubmit = event => {
+  event.preventDefault();
+  const number = phoneForm.whatsapp.value.replace(/[\s+-]/g, "").replace(/^0/, "254");
+  if (number && !/^254\d{9}$/.test(number)) { status.textContent = "Check the number."; return; }
+  phoneForm.whatsapp.value = number;
+  saveSettings({ whatsapp: number });
 };
 
 const hour = new Date().getHours();

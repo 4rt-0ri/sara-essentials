@@ -62,7 +62,10 @@
 <section id="settings" hidden>
   <h1>Settings</h1>
   <form id="shop-settings" class="card">
-  <input name="whatsapp" placeholder="WhatsApp number, e.g. 2547XXXXXXXX" aria-label="WhatsApp number">
+  <form id="phone-form" class="card">
+  <input name="whatsapp" type="tel" placeholder="Shop WhatsApp, e.g. 0712 345 678" aria-label="Shop WhatsApp number">
+  <button>Save number</button>
+</form>
   <input name="banner" placeholder="Sale banner (leave empty for none)" aria-label="Sale banner" maxlength="100">
   <button>Save settings</button>
 </form>
@@ -89,6 +92,7 @@
   </form>
   <!-- paste the change-password form here -->
 </section>
+
 
 <button class="menu-btn" aria-label="Open menu">☰</button>
 <nav>
