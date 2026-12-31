@@ -231,3 +231,54 @@ const refreshTypes = () => fillTypes(newForm.subcategory, newForm.category.value
 newForm.category.addEventListener("change", refreshTypes);
 newForm.addEventListener("reset", () => setTimeout(refreshTypes));
 refreshTypes();
+
+
+const profileForm = document.getElementById("profile-form");
+const userUrl = `${SUPABASE_URL}/auth/v1/user`;
+let picture = "";
+
+function showProfile(info = {}) {
+  picture = info.picture || "";
+  profileForm.nickname.value = info.nickname || "";
+  profileForm.start.value = info.start || "home";
+  const photo = picture || "Images/logo.png";
+  document.getElementById("avatar").src = photo;
+  document.querySelector(".welcome img").src = photo;
+    document.getElementById("nav-avatar").src = photo;
+  document.getElementById("nav-name").textContent = info.nickname || "Sara";
+  const greeting = document.getElementById("greeting");
+  greeting.textContent = `${greeting.textContent.split(",")[0]}, ${info.nickname || "Sara"}`;
+}
+
+fetch(userUrl, { headers }).then(r => r.ok ? r.json() : null).then(user => {
+  if (!user) return;
+  showProfile(user.user_metadata);
+  openTab(user.user_metadata.start || "home");
+});
+
+profileForm.onsubmit = async event => {
+  event.preventDefault();
+  const file = profileForm.picture.files[0];
+  const url = file ? await upload(file) : picture;
+  if (file && !url) return;
+  const data = { nickname: profileForm.nickname.value.trim(), picture: url, start: profileForm.start.value };
+  const response = await fetch(userUrl, { method: "PUT", headers, body: JSON.stringify({ data }) });
+  if (response.ok) showProfile(data);
+  status.textContent = response.ok ? "Profile saved" : "Not saved. Sign in again.";
+};
+const passwordForm = document.getElementById("change-password");
+
+passwordForm.onsubmit = async event => {
+  event.preventDefault();
+  const { password, again } = Object.fromEntries(new FormData(passwordForm));
+  if (password !== again) { status.textContent = "The passwords don't match."; return; }
+
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({ password })
+  });
+  status.textContent = response.ok ? "Password changed" : "Password not changed.";
+  if (response.ok) passwordForm.reset();
+  else console.log(await response.text());
+};
