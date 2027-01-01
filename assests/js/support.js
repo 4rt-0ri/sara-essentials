@@ -37,6 +37,10 @@ async function runReport() {
   try {
     const items = await get("products");
     const [settings] = await get("settings");
+        const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    const reply = await fetch(`${SUPABASE_URL}/rest/v1/sales?sold_at=gte.${monthStart}&order=sold_at`, { headers });
+    if (!reply.ok) throw new Error(`sales: error ${reply.status}`);
+    const sales = await reply.json();
     const names = list => list.map(i => i.name).join(", ") || "None";
     const subOf = i => i.subcategory || "Not set";
     const noPhoto = items.filter(i => !i.image);
@@ -90,6 +94,15 @@ async function runReport() {
         ...Object.values(byType).sort((a, b) =>
           a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]))
       ]],
+
+            ["Sales this month", [
+        ["Date", "Category", "Subcategory", "Item name", "Qty", "KSh"],
+        ...sales.map(s => [new Date(s.sold_at).toLocaleDateString(), s.category,
+          s.subcategory || "Not set", s.name, s.quantity, s.unit_price * s.quantity]),
+        ["Total", "", "", "", sales.reduce((n, s) => n + s.quantity, 0),
+          sales.reduce((n, s) => n + s.unit_price * s.quantity, 0)]
+      ]],
+      
       list("In stock", true),
       list("Sold out", false)
     ]);

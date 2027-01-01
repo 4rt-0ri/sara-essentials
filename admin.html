@@ -26,6 +26,14 @@
   </div>
 
   <div id="owner-home">
+    <h2>Sales</h2>
+<p id="totals" class="card"></p>
+<form id="sale-form" class="card">
+  <select name="product" aria-label="Item sold" required></select>
+  <input name="qty" type="number" min="1" value="1" aria-label="Quantity" required>
+  <button>Record sale</button>
+  <button type="button" id="undo">Undo last sale</button>
+</form>
   <h2>Needs your attention</h2>
   <ul id="todo" class="card"></ul>
   <h2>Your newest pieces</h2>
@@ -146,7 +154,11 @@
 <script src="assests/js/background.js"></script>
 <script src="assests/js/categories.js"></script>
 <script src="assests/js/admin.js"></script>
+<script src="assests/js/owner.js"></script>
+<script src="assests/js/sales.js"></script>
 <script src="assests/js/support.js"></script>
 <script src="assests/js/menu.js"></script>
+</body>
+</html>
 </body>
 </html>
