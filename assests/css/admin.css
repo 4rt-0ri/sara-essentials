@@ -148,3 +148,46 @@ body.support .save, body.support .delete, body.support .newphoto,
 body.support #add button, body.support #shop-settings button,
 body.support #phone-form button { display: none !important; }
 
+#support-home { display: none; }
+body.support #support-home { display: block; }
+.health { display: flex; gap: 8px; }
+.health .card { flex: 1; margin: 0; font-size: 14px; }
+.health strong { display: block; font-size: 22px; color: #B8862F; }
+#report { text-align: left; white-space: pre-wrap; font-size: 13px; margin-top: 12px; }
+
+#owner-home { display: none; }
+body.owner #owner-home { display: block; }
+#todo { text-align: left; padding: 12px 12px 12px 32px; }
+#todo li { margin: 6px 0; }
+#latest { display: flex; gap: 8px; justify-content: center; }
+#latest img { width: 31%; aspect-ratio: 1; object-fit: cover;
+  border-radius: 12px; border: 2px solid #B8862F; }
+
+  #report table { width: 100%; border-collapse: collapse; text-align: left;
+  font-size: 15px; margin-bottom: 12px; }
+#report caption { padding: 8px 12px; text-align: left; font-weight: bold;
+  background: #4A2511; color: #F8F0DF; border-radius: 10px 10px 0 0; }
+#report td { padding: 8px 12px; vertical-align: top; border-bottom: 1px solid #EADBB8; }
+#report td:first-child { width: 42%; font-weight: bold; }
+
+#report table.three td { width: auto; }
+#report table.three tr:first-child td { font-weight: bold; background: #F8F0DF; }
+#report table.three td:first-child { font-weight: normal; text-transform: capitalize; }
+#report table.three tr:first-child td:first-child { font-weight: bold; }
+
+@media print {
+  nav, .menu-btn, #loader, #status, .bubbles,
+  section:not(#home), #home > :not(#support-home),
+  #support-home > :not(#report) { display: none !important; }
+
+  body::before, body::after { display: none !important; }
+  body { padding: 0; background: white; }
+  section { max-width: none; }
+
+  #report { display: block; white-space: normal; }
+  #report::before { content: "Sara Essentials: System Report";
+    display: block; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
+  #report table { box-shadow: none; max-width: none; }
+  #report tr { break-inside: avoid; }
+  #report caption { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

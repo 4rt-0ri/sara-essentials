@@ -24,6 +24,28 @@
 <button data-go="products"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Edit products</button>
 <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l8 5V5l-8 5zM20 9v6"/></svg>Sale banner</button>
   </div>
+
+  <div id="owner-home">
+  <h2>Needs your attention</h2>
+  <ul id="todo" class="card"></ul>
+  <h2>Your newest pieces</h2>
+  <div id="latest"></div>
+  <div class="actions"><button type="button" id="share">Share my shop</button></div>
+</div>
+
+  <div id="support-home">
+  <h2>System health</h2>
+  <div class="health">
+    <p class="card">Database<strong id="h-db">...</strong></p>
+    <p class="card">WhatsApp<strong id="h-phone">...</strong></p>
+    <p class="card">To fix<strong id="h-fix">...</strong></p>
+  </div>
+  <div class="actions">
+    <button type="button" id="run-report">Refresh health check</button>
+    <button type="button" id="save-report">Download system report</button>
+  </div>
+  <div id="report"></div>
+</div>
 </section>
 
 <section id="products" hidden>
@@ -124,6 +146,7 @@
 <script src="assests/js/background.js"></script>
 <script src="assests/js/categories.js"></script>
 <script src="assests/js/admin.js"></script>
+<script src="assests/js/support.js"></script>
 <script src="assests/js/menu.js"></script>
 </body>
 </html>
