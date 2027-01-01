@@ -286,3 +286,11 @@ passwordForm.onsubmit = async event => {
   if (response.ok) passwordForm.reset();
   else console.log(await response.text());
 };
+
+fetch(`${SUPABASE_URL}/rest/v1/rpc/my_role`, { method: "POST", headers })
+  .then(r => r.ok ? r.json() : null)
+  .then(role => {
+    if (role !== "sysadmin") return;
+    document.body.classList.add("support");
+    document.querySelector('[data-go="products"]').lastChild.textContent = "View products";
+  });

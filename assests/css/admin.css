@@ -136,3 +136,15 @@ nav .me img { width: 44px; height: 44px; flex: none; object-fit: cover;
   border-radius: 50%; border: 2px solid #B8862F; }
 .me span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .me small { display: block; color: #B8862F; }
+
+body.support .save, body.support .delete,
+body.support #add button, body.support [data-go="new"],
+body.support [data-tab="new"], body.support #shop-settings button,
+body.support #phone-form button { display: none !important; }
+
+body.support [data-go="settings"],
+body.support [data-go="new"], body.support [data-tab="new"],
+body.support .save, body.support .delete, body.support .newphoto,
+body.support #add button, body.support #shop-settings button,
+body.support #phone-form button { display: none !important; }
+

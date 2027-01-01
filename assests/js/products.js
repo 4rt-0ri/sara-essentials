@@ -43,7 +43,7 @@ function show(category) {
       ? "<strong>Sold out</strong>"
       : category === "all"
         ? `<a class="order" href="shop.html?category=${item.category}">View product</a>`
-        : `<a class="order" href="${link}" target="_blank">Order on WhatsApp</a>`;
+               : `<button type="button" class="order" data-add="${item.id}">Add to cart</button>`;
 
     box.innerHTML += `
       <div class="card">
